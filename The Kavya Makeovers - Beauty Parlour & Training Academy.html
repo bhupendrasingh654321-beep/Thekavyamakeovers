@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kavya Makeovers | Beauty Parlour & Training Academy, Raebareli</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) + Noto Sans Devanagari for crisp Hindi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            DEFAULT: '#5B21B6',
+                            dark: '#4C1D95',
+                            light: '#6D28D9',
+                        },
+                        lavender: {
+                            soft: '#F5F3FF',
+                            mid: '#EDE9FE',
+                            border: '#DDD6FE',
+                        },
+                        gold: {
+                            DEFAULT: '#B45309',
+                            light: '#D97706',
+                            soft: '#FEF3C7',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', '"Noto Sans Devanagari"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom decorative utilities */
+        .hero-pattern {
+            background-image: radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+                              radial-gradient(circle at 85% 75%, rgba(217, 119, 6, 0.18) 0%, transparent 45%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px rgba(91, 33, 182, 0.12);
+        }
+        /* Smooth tab transition */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Floating WhatsApp pulse */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+            50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+        }
+        .wa-pulse {
+            animation: softPulse 2.4s infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-[#1F2937] font-sans antialiased overflow-x-hidden">
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-lavender-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo / Name -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-royal to-royal-light text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crown text-gold-soft text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif font-bold text-lg sm:text-xl text-royal tracking-tight">The Kavya Makeovers</span>
+                        <span class="block text-xs font-medium text-gold tracking-wide">द काव्या मेकओवर्स</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-gray-700 hover:text-royal transition-colors">Home</a>
+                    <a href="#courses" class="text-sm font-medium text-gray-700 hover:text-royal transition-colors">Courses</a>
+                    <a href="#services" class="text-sm font-medium text-gray-700 hover:text-royal transition-colors">Services</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-700 hover:text-royal transition-colors">Contact</a>
+                    <button onclick="openBookingTab('course')" class="inline-flex items-center gap-2 bg-royal hover:bg-royal-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer">
+                        <span>Book / Enquire</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-royal bg-lavender-soft hover:bg-lavender-mid transition-colors">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-lavender-border px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-800 hover:bg-lavender-soft hover:text-royal">Home</a>
+            <a href="#courses" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-800 hover:bg-lavender-soft hover:text-royal">Courses (अकादमी कोर्सेज)</a>
+            <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-800 hover:bg-lavender-soft hover:text-royal">Services (पार्लर सेवाएं)</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-800 hover:bg-lavender-soft hover:text-royal">Contact (संपर्क)</a>
+            <button onclick="openBookingTab('course'); closeMobileMenu();" class="w-full mt-2 bg-royal hover:bg-royal-dark text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-md transition-colors">
+                Book / Enquire Now
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-royal-dark via-royal to-lavender-mid">
+        <div class="hero-pattern absolute inset-0 pointer-events-none"></div>
+        <!-- Decorative Gold & Lavender Orbs -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold-light/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-white/30 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                        <i class="fa-solid fa-location-dot text-gold-soft"></i>
+                        <span>Civil Line, Raebareli, Uttar Pradesh</span>
+                    </div>
+
+                    <h1 class="font-serif font-bold text-3xl sm:text-5xl lg:text-[3.4rem] text-white leading-tight drop-shadow-sm">
+                        The Kavya Makeovers
+                        <span class="block text-xl sm:text-3xl font-normal italic text-lavender-mid mt-2">
+                            Beauty Parlour &amp; Training Academy
+                        </span>
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-white/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Civil Line, Raebareli | 3 &amp; 6 Month Basic to Advanced Courses &amp; Bridal Makeover Studio
+                        <span class="block mt-1.5 text-sm sm:text-base text-gold-soft font-medium">
+                            द काव्या मेकओवर्स — ब्राइडल मेकअप स्टूडियो एवं प्रोफेशनल ब्यूटी ट्रेनिंग अकादमी
+                        </span>
+                    </p>
+
+                    <!-- Two Clear CTA Buttons -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openBookingTab('course')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white text-royal hover:bg-lavender-soft font-semibold px-7 py-3.5 rounded-full shadow-xl transition-all hover:scale-[1.02] cursor-pointer">
+                            <i class="fa-solid fa-graduation-cap text-gold"></i>
+                            <span>Course Admission Enquiry</span>
+                        </button>
+                        <button onclick="openBookingTab('parlour')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-light text-white font-semibold px-7 py-3.5 rounded-full shadow-xl border border-amber-300/30 transition-all hover:scale-[1.02] cursor-pointer">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Book Parlour Appointment</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Highlights -->
+                    <div class="mt-10 pt-8 border-t border-white/20 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-white">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-soft">3 &amp; 6M</p>
+                            <p class="text-xs sm:text-sm text-white/85">Certification Courses</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-soft">100%</p>
+                            <p class="text-xs sm:text-sm text-white/85">Practical Training</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-soft">Bridal</p>
+                            <p class="text-xs sm:text-sm text-white/85">Luxury Makeovers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Elegant Feature Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-lavender-border">
+                        <div class="absolute -top-4 -right-4 bg-gradient-to-r from-gold to-gold-light text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg">
+                            Admissions Open
+                        </div>
+                        <div class="text-center pb-5 border-b border-lavender-border">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-lavender-soft text-royal flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-sparkles text-3xl text-gold"></i>
+                            </div>
+                            <h2 class="font-serif text-2xl font-bold text-royal">Master the Art of Beauty</h2>
+                            <p class="text-sm text-gray-600 mt-1">Guided personally by <strong class="text-gray-800">Shashi Singh (शशि सिंह)</strong></p>
+                        </div>
+                        <ul class="mt-5 space-y-3.5 text-sm text-gray-700">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-royal mt-0.5"></i>
+                                <span><strong>Hands-on Live Practice:</strong> Bridal, Party Makeup &amp; Skin Prep</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-royal mt-0.5"></i>
+                                <span><strong>Complete Modules:</strong> Hair, Mehndi &amp; Nail Extensions</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-royal mt-0.5"></i>
+                                <span><strong>Flexible Batches:</strong> Dedicated morning &amp; afternoon sessions</span>
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/918004243618?text=Hello%20The%20Kavya%20Makeovers%2C%20I%20would%20like%20to%20enquire%20about%20courses%20and%20appointments." target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-lavender-soft hover:bg-lavender-mid text-royal font-semibold py-3 rounded-xl border border-lavender-border transition-colors">
+                            <i class="fa-brands fa-whatsapp text-green-600 text-lg"></i>
+                            <span>Chat on WhatsApp: 8004243618</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Academy Courses Section -->
+    <section id="courses" class="py-16 sm:py-24 bg-lavender-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-2 bg-gold-soft text-gold border border-amber-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4">
+                    <i class="fa-solid fa-certificate"></i>
+                    3-Month &amp; 6-Month Certification Courses
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-royal">
+                    Beauty Training Academy
+                </h2>
+                <p class="mt-3 text-gray-600 text-base sm:text-lg">
+                    Structured basic-to-advanced practical modules designed to build confident makeup artists and beauty professionals.
+                </p>
+            </div>
+
+            <!-- 4 Core Course Modules Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Module 1: Professional Makeup -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-lavender-border flex flex-col h-full">
+                    <div class="w-14 h-14 rounded-2xl bg-lavender-mid text-royal flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-gold uppercase tracking-wider">Module 01</span>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mt-1">Professional Makeup</h3>
+                    <p class="text-sm text-gray-600 mt-2 mb-4">Complete foundation to bridal artistry with product knowledge.</p>
+                    <ul class="space-y-2 text-sm text-gray-700 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Skin Prep &amp; Priming</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Color Correction &amp; Base</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Signature Bridal Look</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> HD &amp; Party Makeup</li>
+                    </ul>
+                    <button onclick="selectCourseAndScroll('Professional Makeup (3/6 Month)')" class="w-full py-2.5 rounded-xl bg-lavender-soft hover:bg-royal hover:text-white text-royal font-semibold text-sm transition-colors cursor-pointer">
+                        Enquire for Module
+                    </button>
+                </div>
+
+                <!-- Module 2: Hair Styling -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-lavender-border flex flex-col h-full">
+                    <div class="w-14 h-14 rounded-2xl bg-lavender-mid text-royal flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-scissors text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-gold uppercase tracking-wider">Module 02</span>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mt-1">Hair Styling</h3>
+                    <p class="text-sm text-gray-600 mt-2 mb-4">Master everyday to grand bridal hair styling techniques.</p>
+                    <ul class="space-y-2 text-sm text-gray-700 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Blow Dry &amp; Volume</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Soft &amp; Glam Curls</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Basic &amp; Party Hair Styling</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Bridal Buns &amp; Dupatta Setting</li>
+                    </ul>
+                    <button onclick="selectCourseAndScroll('Hair Styling (3/6 Month)')" class="w-full py-2.5 rounded-xl bg-lavender-soft hover:bg-royal hover:text-white text-royal font-semibold text-sm transition-colors cursor-pointer">
+                        Enquire for Module
+                    </button>
+                </div>
+
+                <!-- Module 3: Mehndi Design -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-lavender-border flex flex-col h-full">
+                    <div class="w-14 h-14 rounded-2xl bg-lavender-mid text-royal flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-hand-sparkles text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-gold uppercase tracking-wider">Module 03</span>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mt-1">Mehndi Design</h3>
+                    <p class="text-sm text-gray-600 mt-2 mb-4">From steady cone control to intricate bridal storytelling.</p>
+                    <ul class="space-y-2 text-sm text-gray-700 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Basic Strokes &amp; Flowers</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Arabic &amp; Indo-Arabic Patterns</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Festive &amp; Minimalist Designs</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Full Bridal Mehndi Layouts</li>
+                    </ul>
+                    <button onclick="selectCourseAndScroll('Mehndi Design (3/6 Month)')" class="w-full py-2.5 rounded-xl bg-lavender-soft hover:bg-royal hover:text-white text-royal font-semibold text-sm transition-colors cursor-pointer">
+                        Enquire for Module
+                    </button>
+                </div>
+
+                <!-- Module 4: Nail Art & Extensions -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-lavender-border flex flex-col h-full">
+                    <div class="w-14 h-14 rounded-2xl bg-lavender-mid text-royal flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-gem text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-gold uppercase tracking-wider">Module 04</span>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mt-1">Nail Art &amp; Extensions</h3>
+                    <p class="text-sm text-gray-600 mt-2 mb-4">Trending salon nail services with clean finishing skills.</p>
+                    <ul class="space-y-2 text-sm text-gray-700 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Nail Prep &amp; Cuticle Care</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Gel Polish Application</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Acrylic &amp; Gel Extensions</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-royal text-xs"></i> Creative &amp; Bridal Nail Art</li>
+                    </ul>
+                    <button onclick="selectCourseAndScroll('Nail Art & Extensions (3/6 Month)')" class="w-full py-2.5 rounded-xl bg-lavender-soft hover:bg-royal hover:text-white text-royal font-semibold text-sm transition-colors cursor-pointer">
+                        Enquire for Module
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Parlour Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold text-xs sm:text-sm font-bold uppercase tracking-widest">Studio Services • पार्लर सेवाएं</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-royal mt-2">
+                    Luxury Bridal &amp; Parlour Studio
+                </h2>
+                <p class="mt-3 text-gray-600 text-base sm:text-lg">
+                    Experience personalized beauty care in a calm, hygienic, and welcoming space right in Civil Line, Raebareli.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="card-hover p-6 rounded-2xl bg-white border border-lavender-border hover:border-royal/40">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-lavender-soft text-royal flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-crown text-xl text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900">Bridal Makeup</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Customized HD &amp; luxury bridal makeovers with long-lasting finish, eye detailing, hair styling, and dupatta draping.
+                    </p>
+                    <button onclick="selectServiceAndScroll('Bridal Makeup')" class="text-sm font-semibold text-royal hover:text-gold transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>Book Appointment</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card-hover p-6 rounded-2xl bg-white border border-lavender-border hover:border-royal/40">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-lavender-soft text-royal flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-star text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900">Party &amp; Engagement Makeup</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Elegant soft-glam and festive looks for engagements, receptions, sangeet, and family celebrations.
+                    </p>
+                    <button onclick="selectServiceAndScroll('Party & Engagement Makeup')" class="text-sm font-semibold text-royal hover:text-gold transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>Book Appointment</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card-hover p-6 rounded-2xl bg-white border border-lavender-border hover:border-royal/40">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-lavender-soft text-royal flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-wind text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900">Hair Spa &amp; Styling</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Nourishing hair spa treatments, precision haircuts, blow dry, curls, straightening, and occasion hairstyling.
+                    </p>
+                    <button onclick="selectServiceAndScroll('Hair Spa & Styling')" class="text-sm font-semibold text-royal hover:text-gold transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>Book Appointment</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="card-hover p-6 rounded-2xl bg-white border border-lavender-border hover:border-royal/40">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-lavender-soft text-royal flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-spa text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900">Skin Care &amp; Facials</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Glowing bridal facials, clean-ups, de-tan therapy, threading, waxing, and gentle skin rejuvenation rituals.
+                    </p>
+                    <button onclick="selectServiceAndScroll('Skin Care & Facials')" class="text-sm font-semibold text-royal hover:text-gold transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>Book Appointment</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="card-hover p-6 rounded-2xl bg-white border border-lavender-border hover:border-royal/40 sm:col-span-2 lg:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-gradient-to-r from-lavender-soft to-white">
+                    <div>
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-12 h-12 rounded-xl bg-white text-gold shadow-sm flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-paintbrush text-xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-gray-900">Mehndi &amp; Nail Studio</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed max-w-xl">
+                            Intricate Arabic &amp; bridal mehndi designs paired with modern gel polish, nail extensions, and custom bridal nail art to complete your look.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Mehndi & Nail Studio')" class="shrink-0 bg-royal hover:bg-royal-dark text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-md transition-colors cursor-pointer">
+                        Book Studio Slot
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Admission Enquiry & Appointment Booking Form Section -->
+    <section id="booking" class="py-16 sm:py-24 bg-gradient-to-b from-lavender-soft to-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-gold text-xs sm:text-sm font-bold uppercase tracking-widest">Quick Enquiry • त्वरित बुकिंग</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-royal mt-2">
+                    Reserve Your Seat or Slot
+                </h2>
+                <p class="mt-2 text-gray-600 text-sm sm:text-base">
+                    Fill out the form below to confirm instantly or send your details directly to Shashi Singh on WhatsApp.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-lavender-border overflow-hidden">
+                <!-- Interactive Switcher Tabs -->
+                <div class="grid grid-cols-2 bg-lavender-mid/60 p-1.5 border-b border-lavender-border">
+                    <button id="tab-course" onclick="switchTab('course')" class="py-3.5 px-4 rounded-2xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 bg-royal text-white shadow-md cursor-pointer">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Course Admission</span>
+                    </button>
+                    <button id="tab-parlour" onclick="switchTab('parlour')" class="py-3.5 px-4 rounded-2xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 text-royal hover:bg-white/60 cursor-pointer">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Parlour Appointment</span>
+                    </button>
+                </div>
+
+                <!-- Form Content -->
+                <div class="p-6 sm:p-10">
+                    <form id="booking-form" class="space-y-5 fade-in">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Full Name -->
+                            <div>
+                                <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name *</label>
+                                <input type="text" id="fullName" required placeholder="e.g., Priya Verma" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all text-sm">
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-1.5">Phone / WhatsApp Number *</label>
+                                <input type="tel" id="phone" required pattern="[0-9+\-\s]{10,15}" placeholder="e.g., 9876543210" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Course / Service Dropdown -->
+                            <div>
+                                <label id="selection-label" for="selection" class="block text-sm font-semibold text-gray-700 mb-1.5">Select Course *</label>
+                                <select id="selection" required class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all text-sm">
+                                    <!-- Populated dynamically by JS -->
+                                </select>
+                            </div>
+
+                            <!-- Preferred Date / Batch -->
+                            <div>
+                                <label id="date-label" for="preferredDate" class="block text-sm font-semibold text-gray-700 mb-1.5">Preferred Batch / Date</label>
+                                <input type="date" id="preferredDate" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-gray-700 mb-1.5">Message (Optional)</label>
+                            <textarea id="message" rows="3" placeholder="Any specific question about fees, batch timing, or bridal package..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submit-btn" class="w-full bg-royal hover:bg-royal-dark text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-base cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span id="submit-btn-text">Submit Course Enquiry</span>
+                        </button>
+                    </form>
+
+                    <!-- Success Confirmation Message Box -->
+                    <div id="success-box" class="hidden text-center py-6 px-4 rounded-2xl bg-lavender-soft border border-lavender-border fade-in">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-check text-3xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-royal">Thank You! Request Received</h3>
+                        <p id="success-summary" class="mt-2 text-sm sm:text-base text-gray-700 max-w-lg mx-auto"></p>
+                        
+                        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-7 py-3 rounded-full shadow-md transition-colors">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Send on WhatsApp</span>
+                            </a>
+                            <button onclick="resetBookingForm()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-royal border border-lavender-border font-semibold px-6 py-3 rounded-full transition-colors cursor-pointer">
+                                <span>Submit Another</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact & Location Section / Footer -->
+    <footer id="contact" class="bg-royal-dark text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
+                            <i class="fa-solid fa-crown text-gold-soft text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold">The Kavya Makeovers</h3>
+                            <p class="text-xs text-gold-soft">द काव्या मेकओवर्स</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-lavender-mid/90 leading-relaxed">
+                        Premier Beauty Parlour &amp; Training Academy in Civil Line, Raebareli offering luxury bridal makeovers and certified 3 &amp; 6 month beauty courses.
+                    </p>
+                </div>
+
+                <!-- Contact Details -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold mb-4 text-gold-soft">Contact Details</h4>
+                    <ul class="space-y-3 text-sm text-lavender-mid/90">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-user text-gold-soft w-5"></i>
+                            <span><strong>Shashi Singh</strong> (शशि सिंह)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold-soft w-5"></i>
+                            <a href="tel:+918004243618" class="hover:text-white transition-colors">+91 8004243618</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-green-400 w-5 text-base"></i>
+                            <a href="https://wa.me/918004243618" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp: 8004243618</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-soft w-5 mt-1"></i>
+                            <span>Civil Line, Raebareli, Uttar Pradesh</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold mb-4 text-gold-soft">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-lavender-mid/90">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#courses" class="hover:text-white transition-colors">Academy Courses (3 &amp; 6 Months)</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Bridal &amp; Parlour Services</a></li>
+                        <li><a href="#booking" class="hover:text-white transition-colors">Book Appointment / Enquire</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs sm:text-sm text-lavender-mid/75">
+                &copy; 2026 The Kavya Makeovers (द काव्या मेकओवर्स), Civil Line, Raebareli. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick-Chat Button -->
+    <a href="https://wa.me/918004243618" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="wa-pulse fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Vanilla JavaScript for Interactivity -->
+    <script>
+        // Data lists for dynamic form switcher
+        const courseOptions = [
+            "Professional Makeup (3/6 Month)",
+            "Hair Styling (3/6 Month)",
+            "Mehndi Design (3/6 Month)",
+            "Nail Art & Extensions (3/6 Month)",
+            "Complete Diploma (All 4 Modules)"
+        ];
+
+        const serviceOptions = [
+            "Bridal Makeup",
+            "Party & Engagement Makeup",
+            "Hair Spa & Styling",
+            "Skin Care & Facials",
+            "Mehndi & Nail Studio"
+        ];
+
+        let currentTab = 'course';
+
+        // Elements
+        const tabCourseBtn = document.getElementById('tab-course');
+        const tabParlourBtn = document.getElementById('tab-parlour');
+        const selectionLabel = document.getElementById('selection-label');
+        const selectionDropdown = document.getElementById('selection');
+        const dateLabel = document.getElementById('date-label');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const bookingForm = document.getElementById('booking-form');
+        const successBox = document.getElementById('success-box');
+        const successSummary = document.getElementById('success-summary');
+        const whatsappSendLink = document.getElementById('whatsapp-send-link');
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
+        }
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Populate Dropdown based on active tab
+        function populateOptions(options, preselectValue = '') {
+            selectionDropdown.innerHTML = '';
+            options.forEach(opt => {
+                const optionEl = document.createElement('option');
+                optionEl.value = opt;
+                optionEl.textContent = opt;
+                if (preselectValue && opt === preselectValue) {
+                    optionEl.selected = true;
+                }
+                selectionDropdown.appendChild(optionEl);
+            });
+        }
+
+        // Switch between Course Admission & Parlour Appointment tabs
+        function switchTab(tab, preselectValue = '') {
+            currentTab = tab;
+            // Ensure form is visible when switching tabs
+            bookingForm.classList.remove('hidden');
+            successBox.classList.add('hidden');
+
+            if (tab === 'course') {
+                tabCourseBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 bg-royal text-white shadow-md cursor-pointer';
+                tabParlourBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 text-royal hover:bg-white/60 cursor-pointer';
+                selectionLabel.textContent = 'Select Course *';
+                dateLabel.textContent = 'Preferred Start Date / Batch';
+                submitBtnText.textContent = 'Submit Course Enquiry';
+                populateOptions(courseOptions, preselectValue);
+            } else {
+                tabParlourBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 bg-royal text-white shadow-md cursor-pointer';
+                tabCourseBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 text-royal hover:bg-white/60 cursor-pointer';
+                selectionLabel.textContent = 'Select Service *';
+                dateLabel.textContent = 'Preferred Appointment Date';
+                submitBtnText.textContent = 'Book Parlour Appointment';
+                populateOptions(serviceOptions, preselectValue);
+            }
+        }
+
+        // Helpers for Hero & Card CTA buttons
+        function openBookingTab(tab) {
+            switchTab(tab);
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectCourseAndScroll(courseName) {
+            switchTab('course', courseName);
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectServiceAndScroll(serviceName) {
+            switchTab('parlour', serviceName);
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle Form Submission & Generate Pre-filled WhatsApp URL
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const selectedItem = selectionDropdown.value;
+            const date = document.getElementById('preferredDate').value || 'Flexible';
+            const message = document.getElementById('message').value.trim();
+            const typeLabel = currentTab === 'course' ? 'Course Admission Enquiry' : 'Parlour Appointment Booking';
+
+            // Construct WhatsApp message text
+            let waText = `Hello The Kavya Makeovers (Shashi Singh),\n`;
+            waText += `*${typeLabel}*\n\n`;
+            waText += `Name: ${name}\n`;
+            waText += `Phone: ${phone}\n`;
+            waText += `${currentTab === 'course' ? 'Course' : 'Service'}: ${selectedItem}\n`;
+            waText += `Preferred Date: ${date}\n`;
+            if (message) {
+                waText += `Message: ${message}\n`;
+            }
+
+            const waUrl = `https://wa.me/918004243618?text=${encodeURIComponent(waText)}`;
+            whatsappSendLink.href = waUrl;
+
+            successSummary.innerHTML = `Hi <strong>${name}</strong>, your <strong>${typeLabel}</strong> for <strong>${selectedItem}</strong> has been prepared. Click below to send it directly to <strong>Shashi Singh (8004243618)</strong> on WhatsApp for quick confirmation.`;
+
+            bookingForm.classList.add('hidden');
+            successBox.classList.remove('hidden');
+        });
+
+        function resetBookingForm() {
+            bookingForm.reset();
+            bookingForm.classList.remove('hidden');
+            successBox.classList.add('hidden');
+        }
+
+        // Initialize default tab on page load
+        switchTab('course');
+    </script>
+</body>
+</html>
